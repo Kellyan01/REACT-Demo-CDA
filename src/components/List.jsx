@@ -1,22 +1,38 @@
 import './List.css'
 
-function ListElement({nameClass, index, ingredient="L'ingrédient Mystère"}){
-    return <li index={index} className={nameClass}>{ingredient}</li>
+function ListElement({nameClass, index, ingredient}){
+    //Condition IF
+    // if(ingredient.inFridge){
+    //     return <li index={index} className={nameClass}>{ingredient.nom}</li>
+    // }
+    // return <li index={index} className={nameClass}><del>{ingredient.nom}</del></li>
+
+    //Condition Ternaire
+    //return <li index={index} className={nameClass}> {ingredient.inFridge ? ingredient.nom : <del>{ingredient.nom}</del>}</li>
+
+
+    //Condition && Affichage
+    return <li index={index} className={nameClass}> 
+        {ingredient.inFridge ? ingredient.nom : <del>{ingredient.nom}</del>}
+        {ingredient.inFridge && ' ✔️ '}
+    </li>
+     
 }
 
 
 function List({children, nameClass, tabIngredient}){
-const LIST_INGREDIENT = [];
+    //const LIST_INGREDIENT = [];
 
-tabIngredient.forEach(element => {
-    LIST_INGREDIENT.push(<ListElement key={tabIngredient.indexOf(element)} index={tabIngredient.indexOf(element)} nameClass={nameClass} ingredient={element}/>)
-});
-
+// tabIngredient.forEach((element, index) => {
+//     LIST_INGREDIENT.push(<ListElement key={index} index={index} nameClass={nameClass} ingredient={element}/>)
+// });
 
     return (
     <>
         <ul>
-            {LIST_INGREDIENT}
+            {tabIngredient.map((element, index) => {
+                return <ListElement key={index} index={index} nameClass={nameClass} ingredient={element} />
+            })}
         </ul>
         <div>
             {children}

@@ -1,7 +1,24 @@
 import List from './List.jsx'
 import './Card.css'
 
-const INGREDIENTS = ['Salade', 'Tomate', 'Oignon', 'Sauce Blanche']
+const INGREDIENTS = [
+    {
+        nom:'Salade',
+        inFridge:true
+    },
+    {
+        nom :'Tomate',
+        inFridge: true
+    },
+    {
+        nom: 'Oignon',
+        inFridge:false
+    },
+    {
+        nom: 'Sauce Blanche',
+        inFridge: false
+    }
+]
 
 function Review({id, content}){
     return <p id={id}>
