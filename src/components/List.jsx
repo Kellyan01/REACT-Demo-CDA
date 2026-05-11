@@ -1,6 +1,11 @@
 import './List.css'
 
-function ListElement({nameClass, index, ingredient}){
+function ListElement({nameClass, index, ingredient, onClick}){
+    //Gestionnaire d'Evenement au Click
+    // function handleClick(message){
+    //     alert(message);
+    // }
+
     //Condition IF
     // if(ingredient.inFridge){
     //     return <li index={index} className={nameClass}>{ingredient.nom}</li>
@@ -12,7 +17,7 @@ function ListElement({nameClass, index, ingredient}){
 
 
     //Condition && Affichage
-    return <li index={index} className={nameClass}> 
+    return <li index={index} className={nameClass} onClick={onClick} onMouseOver={(event)=>event.stopPropagation()} onMouseLeave={(event)=>event.stopPropagation()}> 
         {ingredient.inFridge ? ingredient.nom : <del>{ingredient.nom}</del>}
         {ingredient.inFridge && ' ✔️ '}
     </li>
@@ -27,14 +32,19 @@ function List({children, nameClass, tabIngredient}){
 //     LIST_INGREDIENT.push(<ListElement key={index} index={index} nameClass={nameClass} ingredient={element}/>)
 // });
 
+    //Gestionnaire d'Evenement au Click
+    function handleClick(message,e){
+        alert(message+" - event :"+e.target.innerText);
+    }
+
     return (
     <>
-        <ul>
+        <ul onMouseOver={(event)=>event.stopPropagation()} onMouseLeave={(event)=>event.stopPropagation()}>
             {tabIngredient.map((element, index) => {
-                return <ListElement key={index} index={index} nameClass={nameClass} ingredient={element} />
+                return <ListElement key={index} index={index} nameClass={nameClass} ingredient={element} onClick={(event)=>handleClick(element.nom,event)} />
             })}
         </ul>
-        <div>
+        <div onMouseOver={(event)=>event.stopPropagation()} onMouseLeave={(event)=>event.stopPropagation()}>
             {children}
         </div>
     </>
