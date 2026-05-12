@@ -7,6 +7,13 @@ import './App.css'
 function App() {
   const [count, setCount] = useState(0)
 
+  console.log("rendu");
+  let counter = 5
+
+  function handleClick(){
+    setCount(count + 1)
+  }
+
   return (
     <>
       <section id="center">
@@ -24,7 +31,11 @@ function App() {
         <button
           type="button"
           className="counter"
-          onClick={() => setCount((count) => count + 1)}
+          onClick={() => {
+            setCount((count) => count + 1)
+            counter++
+            console.log("pas rendu "+counter)
+          }}
         >
           Count is {count}
         </button>
